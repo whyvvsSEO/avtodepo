@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AvtoDepo — автозапчастини для всіх марок авто | Купити з доставкою по Україні</title>
+<meta name="description" content="Інтернет-магазин автозапчастин AvtoDepo: понад 50 000 позицій, пошук за VIN та артикулом OEM, доставка Новою Поштою по всій Україні. Оригінал та якісні аналоги.">
+<style>
+  :root{
+    --bg:#0e1116;
+    --bg-2:#151a22;
+    --surface:#1b212b;
+    --surface-2:#222a36;
+    --line:#2c3543;
+    --txt:#eef2f7;
+    --muted:#9aa7b8;
+    --red:#e11d2a;
+    --red-2:#ff3b48;
+    --red-soft:rgba(225,29,42,.14);
+    --radius:14px;
+    --shadow:0 12px 40px rgba(0,0,0,.45);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:0;
+    font:inherit;font-weight:700;padding:14px 26px;border-radius:11px;
+    transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;box-shadow:0 8px 22px rgba(225,29,42,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(225,29,42,.5)}
+  .btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--red);color:#fff}
+
+  /* ---------- Top bar ---------- */
+  .topbar{background:#0a0d12;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+  .topbar a:hover{color:#fff}
+  .topbar .tb-right{display:flex;gap:20px}
+  @media(max-width:680px){.topbar .tb-left span{display:none}}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(14,17,22,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:26px;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px;letter-spacing:.3px}
+  .logo .mark{
+    width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--red),var(--red-2));box-shadow:0 6px 16px rgba(225,29,42,.4);
+  }
+  .logo .mark svg{width:22px;height:22px}
+  .logo b{color:var(--red-2)}
+  nav.menu{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+  nav.menu a{color:var(--muted);padding:6px 0;position:relative}
+  nav.menu a:hover{color:#fff}
+  nav.menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--red);transition:width .25s}
+  nav.menu a:hover::after{width:100%}
+  .nav-actions{display:flex;align-items:center;gap:14px}
+  .icon-btn{position:relative;color:var(--muted);display:grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line)}
+  .icon-btn:hover{color:#fff;border-color:var(--red)}
+  .icon-btn .badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--txt);border-radius:2px}
+  @media(max-width:900px){nav.menu{display:none}.burger{display:flex}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:84px 0 92px;background:radial-gradient(1200px 600px at 75% -10%,rgba(225,29,42,.18),transparent 60%),linear-gradient(180deg,#0e1116,#10141b)}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+  .hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(900px 500px at 70% 10%,#000,transparent 75%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+  .badge-pill{display:inline-flex;align-items:center;gap:8px;background:var(--red-soft);color:var(--red-2);border:1px solid rgba(225,29,42,.4);padding:7px 14px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:22px}
+  .hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+  .hero h1 .accent{background:linear-gradient(120deg,var(--red-2),#ff7a82);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--muted);font-size:18px;margin:20px 0 28px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+  .hero-stats .s b{display:block;font-size:26px;font-weight:800;color:#fff}
+  .hero-stats .s span{font-size:13px;color:var(--muted)}
+
+  /* search card */
+  .search-card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+  .search-card h3{font-size:17px;margin-bottom:6px}
+  .search-card .hint{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;background:var(--bg);padding:5px;border-radius:11px;border:1px solid var(--line)}
+  .tabs button{flex:1;background:transparent;color:var(--muted);border:0;padding:10px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;font-size:14px}
+  .tabs button.active{background:var(--red);color:#fff}
+  .field{display:flex;gap:10px}
+  .field input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:14px 15px;border-radius:11px;font:inherit;font-size:15px}
+  .field input:focus{outline:none;border-color:var(--red)}
+  .field input::placeholder{color:#6d7888}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chips a{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:20px}
+  .chips a:hover{border-color:var(--red);color:#fff}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:34px}.hero{padding:54px 0 64px}}
+
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 22px}
+  .trust .t{display:flex;align-items:center;gap:13px}
+  .trust .t .ic{width:44px;height:44px;border-radius:11px;background:var(--red-soft);color:var(--red-2);display:grid;place-items:center;flex:none}
+  .trust .t b{display:block;font-size:15px}
+  .trust .t span{font-size:13px;color:var(--muted)}
+  @media(max-width:760px){.trust .wrap{grid-template-columns:1fr 1fr}}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:74px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px;gap:20px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.4px}
+  .sec-head .eyebrow{color:var(--red-2);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+  .sec-head p{color:var(--muted);max-width:520px}
+  .sec-head a.more{color:var(--red-2);font-weight:700;white-space:nowrap}
+
+  /* categories */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cat{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+  .cat:hover{transform:translateY(-4px);border-color:var(--red)}
+  .cat::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background:var(--red-soft);border-radius:50%;transition:transform .3s}
+  .cat:hover::after{transform:scale(1.6)}
+  .cat .ic{width:52px;height:52px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--red-2);margin-bottom:16px;position:relative;z-index:1}
+  .cat h3{font-size:16px;margin-bottom:5px;position:relative;z-index:1}
+  .cat span{font-size:13px;color:var(--muted);position:relative;z-index:1}
+  @media(max-width:900px){.cat-grid{grid-template-columns:1fr 1fr}}
+
+  /* carousel */
+  .carousel{position:relative}
+  .track-wrap{overflow:hidden;border-radius:var(--radius)}
+  .track{display:flex;gap:18px;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+  .card{flex:0 0 calc((100% - 54px)/4);background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--red);transform:translateY(-4px)}
+  .card .ph{height:170px;background:var(--surface-2);position:relative;display:grid;place-items:center;overflow:hidden}
+  .card .ph svg{width:74px;height:74px;color:#3a4555;transition:transform .4s}
+  .card:hover .ph svg{transform:scale(1.08) rotate(-4deg)}
+  .card .tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px}
+  .card .tag.stock{background:#178a4c}
+  .card .body{padding:16px}
+  .card .oem{font-size:11px;color:var(--muted);letter-spacing:.5px}
+  .card h4{font-size:14px;margin:5px 0 4px;line-height:1.35}
+  .card .fit{font-size:12px;color:var(--muted);margin-bottom:12px}
+  .card .price-row{display:flex;align-items:center;justify-content:space-between}
+  .card .price{font-size:19px;font-weight:800}
+  .card .price small{font-size:12px;color:var(--muted);font-weight:500}
+  .card .add{background:var(--red-soft);color:var(--red-2);border:0;width:40px;height:40px;border-radius:10px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+  .card .add:hover{background:var(--red);color:#fff}
+  .car-nav{position:absolute;top:-62px;right:0;display:flex;gap:10px}
+  .car-nav button{width:44px;height:44px;border-radius:11px;background:var(--surface);border:1px solid var(--line);color:var(--txt);cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .car-nav button:hover{background:var(--red);border-color:var(--red);color:#fff}
+  @media(max-width:1000px){.card{flex-basis:calc((100% - 18px)/2)}}
+  @media(max-width:560px){.card{flex-basis:100%}}
+
+  /* how it works */
+  .how{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{position:relative;padding:26px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+  .step .num{font-size:42px;font-weight:800;color:var(--red-soft);line-height:1}
+  .step .num b{color:var(--red-2)}
+  .step h3{font-size:16px;margin:10px 0 6px}
+  .step p{font-size:13px;color:var(--muted)}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+
+  /* brands marquee */
+  .brands{overflow:hidden;padding:30px 0;border-bottom:1px solid var(--line)}
+  .marquee{display:flex;gap:46px;animation:scroll 26s linear infinite;width:max-content}
+  .marquee span{font-size:24px;font-weight:800;color:#2f3a49;white-space:nowrap;letter-spacing:.5px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* CTA */
+  .cta-band{background:linear-gradient(120deg,var(--red),#b3121d);border-radius:20px;padding:46px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta-band::before{content:"";position:absolute;right:-40px;bottom:-60px;width:240px;height:240px;border:30px solid rgba(255,255,255,.08);border-radius:50%}
+  .cta-band h2{font-size:28px;color:#fff;position:relative}
+  .cta-band p{color:rgba(255,255,255,.85);margin-top:8px;position:relative}
+  .cta-band .btn{background:#fff;color:var(--red);position:relative}
+  .cta-band .btn:hover{transform:translateY(-2px)}
+
+  /* footer */
+  footer{background:#0a0d12;border-top:1px solid var(--line);padding:54px 0 28px;color:var(--muted);font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;margin-bottom:36px}
+  footer h4{color:#fff;font-size:15px;margin-bottom:16px}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  footer ul a:hover{color:var(--red-2)}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;margin-bottom:14px}
+  .foot-logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--red),var(--red-2));display:grid;place-items:center}
+  .foot-logo b{color:var(--red-2)}
+  .foot-contact{display:flex;flex-direction:column;gap:8px}
+  .foot-contact .big{color:#fff;font-size:21px;font-weight:800}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+  @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-left"><span>🚚 Безкоштовна доставка від 2000 грн · Оригінал та якісні аналоги</span></div>
+    <div class="tb-right">
+      <a href="#delivery">Доставка і оплата</a>
+      <a href="#contacts">Контакти</a>
+      <a href="tel:+380000000000">📞 0 800 00 00 00</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 13l2-5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 5"/><path d="M5 13h14v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg></span>
+      Avto<b>Depo</b>
+    </a>
+    <nav class="menu">
+      <a href="catalog.html">Каталог</a>
+      <a href="#popular">Акції</a>
+      <a href="#how">Як замовити</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="icon-btn" title="Профіль"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <a href="#" class="icon-btn" title="Кошик"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 13h11l2-9H6"/></svg><span class="badge">0</span></a>
+      <div class="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="badge-pill">⚡ Понад 50 000 деталей у наявності та під замовлення</span>
+      <h1>Запчастини для вашого авто — <span class="accent">швидко й без переплат</span></h1>
+      <p class="lead">Знайдіть потрібну деталь за VIN-кодом або артикулом OEM. Оригінал та перевірені аналоги для всіх популярних марок. Доставка Новою Поштою по всій Україні.</p>
+      <div class="hero-cta">
+        <a href="catalog.html" class="btn btn-primary">Перейти в каталог
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#how" class="btn btn-ghost">Як це працює</a>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>50 000+</b><span>позицій у каталозі</span></div>
+        <div class="s"><b>1–2 дні</b><span>доставка по Україні</span></div>
+        <div class="s"><b>14 днів</b><span>гарантія повернення</span></div>
+      </div>
+    </div>
+
+    <!-- SEARCH CARD -->
+    <div class="search-card">
+      <h3>Підбір деталі</h3>
+      <p class="hint">Введіть номер деталі або VIN — знайдемо сумісні варіанти</p>
+      <div class="tabs">
+        <button class="active" data-tab="art">За артикулом</button>
+        <button data-tab="vin">За VIN-кодом</button>
+      </div>
+      <div class="field" id="pane-art">
+        <input type="text" placeholder="Напр. 04465-33450 (OEM)">
+        <button class="btn btn-primary" style="padding:14px 18px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        </button>
+      </div>
+      <div class="field" id="pane-vin" style="display:none">
+        <input type="text" placeholder="Напр. JTDBR32E... (17 символів)">
+        <button class="btn btn-primary" style="padding:14px 18px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        </button>
+      </div>
+      <div class="chips">
+        <span style="font-size:13px;color:var(--muted);align-self:center">Популярне:</span>
+        <a href="#">Гальмівні колодки</a>
+        <a href="#">Масляний фільтр</a>
+        <a href="#">Амортизатори</a>
+        <a href="#">Свічки</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="wrap">
+    <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Оригінал та аналоги</b><span>тільки перевірені бренди</span></div></div>
+    <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 9h4l3 3v5h-7z"/><circle cx="6" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg></span><div><b>Доставка 1–2 дні</b><span>Нова Пошта, Укрпошта</span></div></div>
+    <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span><div><b>Гарантія якості</b><span>повернення 14 днів</span></div></div>
+    <div class="t"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Підбір за VIN</b><span>безкоштовна консультація</span></div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="block" id="catalog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Каталог</div>
+        <h2>Категорії запчастин</h2>
+        <p>Понад 50 000 позицій структуровано за вузлами авто — знайдете потрібне за пару кліків.</p>
+      </div>
+      <a href="catalog.html" class="more">Усі категорії →</a>
+    </div>
+    <div class="cat-grid">
+      <a class="cat reveal" href="catalog.html?cat=engine"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v8h-3l-2 3H9l-2-3H4z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Двигун та паливна система</h3><span>8 400+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=brakes"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><h3>Гальмівна система</h3><span>6 100+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=suspension"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V8M20 18V8M4 13h16M9 8a3 3 0 0 1 6 0"/></svg></span><h3>Підвіска та рульове</h3><span>7 200+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=electric"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><h3>Електрика та освітлення</h3><span>9 500+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=body"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><h3>Кузов та інтер'єр</h3><span>5 800+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=transmission"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></span><h3>Трансмісія та зчеплення</h3><span>4 300+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=cooling"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13a7 7 0 0 1 14 0M12 6V3M3 13h2M19 13h2"/><path d="M5 13v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span><h3>Система охолодження</h3><span>3 600+ позицій</span></a>
+      <a class="cat reveal" href="catalog.html?cat=filters"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3h4v4l3 3v11H7V10l3-3z"/></svg></span><h3>Фільтри та оливи</h3><span>4 900+ позицій</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR / CAROUSEL -->
+<section class="block" id="popular" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Хіти продажів</div>
+        <h2>Популярні товари</h2>
+        <p>Найчастіше замовляють цього тижня</p>
+      </div>
+      <div class="car-nav">
+        <button id="prev" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button id="next" aria-label="Вперед"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="carousel reveal">
+      <div class="track-wrap">
+        <div class="track" id="track"><!-- cards injected by JS --></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how block" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Просто</div>
+        <h2>Як зробити замовлення</h2>
+        <p>Від пошуку до отримання — чотири кроки без реєстрації</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num"><b>1</b></div><h3>Знайдіть деталь</h3><p>За артикулом, VIN-кодом або через каталог за маркою й моделлю.</p></div>
+      <div class="step reveal"><div class="num"><b>2</b></div><h3>Перевірте сумісність</h3><p>Бачите OEM-номер, наявність і термін доставки прямо в картці.</p></div>
+      <div class="step reveal"><div class="num"><b>3</b></div><h3>Оформіть швидко</h3><p>Без реєстрації — лише ім'я, телефон і відділення Нової Пошти.</p></div>
+      <div class="step reveal"><div class="num"><b>4</b></div><h3>Отримайте за 1–2 дні</h3><p>Оплата при отриманні або онлайн. Гарантія повернення 14 днів.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<div class="brands">
+  <div class="marquee">
+    <span>BOSCH</span><span>TOYOTA</span><span>SACHS</span><span>MANN</span><span>VOLKSWAGEN</span><span>FEBI</span><span>NGK</span><span>SKF</span>
+    <span>BOSCH</span><span>TOYOTA</span><span>SACHS</span><span>MANN</span><span>VOLKSWAGEN</span><span>FEBI</span><span>NGK</span><span>SKF</span>
+  </div>
+</div>
+
+<!-- CTA + DELIVERY -->
+<section class="block" id="delivery">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Не знайшли потрібну деталь?</h2>
+        <p>Надішліть VIN або фото — підберемо й порахуємо вартість безкоштовно.</p>
+      </div>
+      <a href="#contacts" class="btn">Замовити підбір</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="20" height="20"><path d="M3 13l2-5a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 5"/><path d="M5 13h14v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg></span>Avto<b>Depo</b></div>
+        <p style="max-width:280px">Інтернет-магазин автозапчастин для всіх популярних марок. Оригінал та якісні аналоги з доставкою по Україні.</p>
+      </div>
+      <div>
+        <h4>Каталог</h4>
+        <ul>
+          <li><a href="#">Двигун та паливна</a></li>
+          <li><a href="#">Гальмівна система</a></li>
+          <li><a href="#">Підвіска та рульове</a></li>
+          <li><a href="#">Фільтри та оливи</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Покупцю</h4>
+        <ul>
+          <li><a href="#">Доставка і оплата</a></li>
+          <li><a href="#">Гарантія і повернення</a></li>
+          <li><a href="#">Підбір за VIN</a></li>
+          <li><a href="#">Акції та знижки</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <div class="foot-contact">
+          <span class="big">0 800 00 00 00</span>
+          <span>щодня 9:00 – 20:00</span>
+          <span>📧 sale@avtodepo.ua</span>
+          <span>📍 Україна, доставка по всій країні</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AvtoDepo. Прототип головної сторінки.</span>
+      <span>Створено як навчальний проєкт · SEO · SMM · Google Ads</span>
+    </div>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script>
+const fmt=n=>n.toLocaleString('uk-UA');
+/* ---- Tabs (article / VIN) ---- */
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const t=b.dataset.tab;
+    document.getElementById('pane-art').style.display = t==='art'?'flex':'none';
+    document.getElementById('pane-vin').style.display = t==='vin'?'flex':'none';
+  });
+});
+
+/* ---- Product carousel ---- */
+const popular=P.filter(p=>p.pop>=8).slice(0,8);
+const partIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>';
+const cart='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 13h11l2-9H6"/></svg>';
+const track=document.getElementById('track');
+track.innerHTML=popular.map(p=>`
+  <a class="card" href="product.html?oem=${encodeURIComponent(p.oem)}">
+    <div class="ph">
+      ${p.pop>=9?'<span class="tag">Хіт</span>':''}
+      ${p.stk==='in'?'<span class="tag stock" style="left:auto;right:12px">В наявності</span>':'<span class="tag" style="left:auto;right:12px;background:#7a5a17">Під замовлення</span>'}
+      ${partIcon}
+    </div>
+    <div class="body">
+      <div class="oem">OEM: ${p.oem}</div>
+      <h4>${p.n}</h4>
+      <div class="fit">${p.fit}</div>
+      <div class="price-row">
+        <div class="price">${fmt(p.price)} <small>грн</small></div>
+        <span class="add" aria-label="В кошик">${cart}</span>
+      </div>
+    </div>
+  </a>`).join('');
+
+let pos=0;
+function cardStep(){const c=track.querySelector('.card');return c?c.getBoundingClientRect().width+18:300;}
+function maxPos(){return Math.max(0, track.scrollWidth - track.parentElement.getBoundingClientRect().width);}
+function move(dir){
+  const step=cardStep();
+  pos=Math.min(maxPos(),Math.max(0,pos+dir*step* (window.innerWidth<560?1:2)));
+  track.style.transform=`translateX(-${pos}px)`;
+}
+document.getElementById('next').addEventListener('click',()=>move(1));
+document.getElementById('prev').addEventListener('click',()=>move(-1));
+window.addEventListener('resize',()=>{pos=Math.min(pos,maxPos());track.style.transform=`translateX(-${pos}px)`;});
+
+/* ---- Reveal on scroll ---- */
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- Search by OEM / VIN ---- */
+function goSearch(v){v=(v||'').trim();if(!v)return;const hit=findByOem(v);location.href=hit?('product.html?oem='+encodeURIComponent(hit.oem)):('catalog.html?q='+encodeURIComponent(v));}
+(function(){
+  const art=document.getElementById('pane-art');
+  art.querySelector('button').addEventListener('click',()=>goSearch(art.querySelector('input').value));
+  art.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')goSearch(e.target.value);});
+  const vin=document.getElementById('pane-vin');
+  const goVin=v=>{v=(v||'').trim();if(v)location.href='catalog.html?q='+encodeURIComponent(v);};
+  vin.querySelector('button').addEventListener('click',()=>goVin(vin.querySelector('input').value));
+  vin.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')goVin(e.target.value);});
+  document.querySelectorAll('.chips a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href='catalog.html?q='+encodeURIComponent(a.textContent.trim());}));
+})();
+
+/* ---- Hero animated background (floating particles + connecting lines) ---- */
+(function(){
+  const c=document.getElementById('heroCanvas'),x=c.getContext('2d');
+  let w,h,pts,raf;
+  const COUNT=window.innerWidth<700?28:54;
+  function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;}
+  function init(){
+    pts=Array.from({length:COUNT},()=>({
+      x:Math.random()*w,y:Math.random()*h,
+      vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,
+      r:Math.random()*1.8+.6
+    }));
+  }
+  function draw(){
+    x.clearRect(0,0,w,h);
+    for(const p of pts){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;
+      if(p.y<0||p.y>h)p.vy*=-1;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(255,90,100,.7)';x.fill();
+    }
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.strokeStyle='rgba(225,29,42,'+(.16*(1-d/120))+')';x.lineWidth=1;x.stroke();}
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  function start(){size();init();cancelAnimationFrame(raf);draw();}
+  window.addEventListener('resize',start);
+  start();
+})();
+</script>
+</body>
+</html>
